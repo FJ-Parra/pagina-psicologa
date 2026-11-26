@@ -25,15 +25,21 @@
 > - Creación de `app.py`: servidor web configurado con 7 rutas limpias (`/`, `/index`, `/sobre-mi`, `/reservas`, `/eventos`, `/consultas`, `/precios`, `/contacto`).
 > - Menú de navegación, enlaces de tarjetas y recursos (`/static/...`) unificados y funcionando a través del backend sin enlaces rotos.
 
-## Plan para el Día 8 (Backend y Base de datos)
-- **Lenguaje:** Python (Flask).
-- **Base de datos:** SQLite.
-- Tareas:
-  - [ ] Conectar el formulario de `reservas.html` con Python (método `POST` y `request.form`).
-  - [ ] Validar los datos recibidos desde el backend.
-  - [ ] Crear la base de datos SQLite y tabla de reservas.
-  - [ ] Guardar las citas enviadas en la base de datos y mostrar mensaje de confirmación al usuario.
-  - [ ] (Futuro) Correo de confirmación y panel de administración privado para Clara.
+> **Hito alcanzado - Día 8 (26/11) - Conexión de Formulario y Base de Datos SQLite:**
+> - Formulario de `reservas.html` configurado con método `POST` y acción hacia `/reservas`.
+> - Base de datos local SQLite (`reservas.db`) creada e inicializada automáticamente desde `app.py`.
+> - Tabla `reservas` estructurada con campos para nombre, email, teléfono, tipo de consulta, modalidad, fecha, hora, mensaje y marca de tiempo (`fecha_creacion`).
+> - Ruta `/reservas` en Flask adaptada para procesar envíos mediante `request.form` e insertar registros de forma segura con consultas parametrizadas en SQLite.
+> - Mensaje de confirmación y éxito renderizado dinámicamente con Jinja2 y estilizado con la paleta visual en `styles.css`.
+> - Pruebas reales de usuario completadas con éxito, comprobando el guardado íntegro en la base de datos.
+
+## Próximos pasos (Día 9)
+- [ ] **Repaso y afianzamiento de Base de Datos SQLite:**
+  - Dónde se guardan los datos físicamente (`reservas.db`).
+  - Cómo abrirla y ver las tablas de forma visual (por ejemplo con la extensión SQLite Viewer en VS Code).
+  - Cómo consultar los datos desde Python (`SELECT`, `fetchall()`) y entender el flujo `conexión -> cursor -> ejecutar -> cerrar`.
+- [ ] Panel de administración privado para Clara (por ejemplo, ruta `/admin` o `/citas`) para ver la lista de citas reservadas.
+- [ ] Opciones de gestión en el panel: marcar citas como atendidas o canceladas.
 
 > Nota: el 11/11 se probó un registro con PHP + MySQL (XAMPP) y se deshizo.
 > El backend se hace con Python (Flask) y SQLite.

@@ -28,7 +28,13 @@
         <h2>Reserva tu cita</h2>
         <p> Rellena el formulario, le llegará la confirmacion por correo</p>
 
-        <form class="formulario">
+        {% if confirmacion %}
+        <div class="mensaje-exito">
+            {{ confirmacion }}
+        </div>
+        {% endif %}
+
+        <form class="formulario" action="/reservas" method="POST">
             <label for="nombre">Nombre completo</label>
             <input type="text" id="nombre" name="nombre" required>
 
@@ -49,8 +55,8 @@
 
             <fieldset>
                 <legend>Modalidad</legend>
-                <label><input type="radio" name="Modalidad" value="presencial" checked>Presencial</label>
-                <label><input type="radio" name="Modalidad" value="online">Online</label>
+                <label><input type="radio" name="modalidad" value="presencial" checked>Presencial</label>
+                <label><input type="radio" name="modalidad" value="online">Online</label>
             </fieldset>
 
             <label for="fecha">Fecha</label>
